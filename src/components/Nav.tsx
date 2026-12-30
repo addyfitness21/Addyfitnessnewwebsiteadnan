@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { site, waLink } from "@/lib/site";
 import { ArrowRight, ArrowUpRight } from "./icons";
-import { Logo } from "./Logo";
+import { Logo, LogoMark, LogoWords } from "./Logo";
 
 const links = [
   ["training", "Training", "Live classes from home"],
@@ -24,10 +24,14 @@ export function Nav({ active }: { active: string }) {
     `rounded-full px-3.5 py-2.5 text-[14px] font-medium no-underline transition-colors ${id === active ? "bg-lime text-black" : "text-white hover:bg-moss"}`;
 
   return (
-    <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 text-black sm:px-7">
-      <Link href="/" aria-label="AddyFitness home" className="flex min-h-11 items-center text-black no-underline">
-        <Logo className="h-10 max-[359px]:h-9 sm:h-12" />
+    // Phones: words, lifter in the centre, menu button. Wider screens: full logo, menu, buttons.
+    <nav aria-label="Main" className="grid grid-cols-[1fr_auto_1fr] items-center gap-x-3 px-4 py-4 text-black sm:flex sm:justify-between sm:gap-x-4 sm:px-7">
+      <Link href="/" aria-label="AddyFitness home" className="flex min-h-11 items-center justify-self-start">
+        <LogoWords className="h-8 text-pine sm:hidden" />
+        <Logo className="h-12 max-sm:hidden" />
       </Link>
+
+      <Link href="/" aria-hidden="true" tabIndex={-1} className="sm:hidden"><LogoMark className="h-11" /></Link>
 
       <div className="hidden items-center gap-0.5 rounded-full bg-pine p-1 xl:flex">
         {links.map(([id, label]) => (
@@ -35,11 +39,12 @@ export function Nav({ active }: { active: string }) {
         ))}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center justify-end gap-2">
         <Link href="/login" className="rounded-full bg-white/85 px-4 py-3 text-[14px] font-medium text-black no-underline hover:bg-white max-xl:hidden">Log in</Link>
-        <Link href="/booking?v=healthcare" className={`min-h-11 items-center gap-2.5 rounded-full bg-pine py-2 pl-4 pr-2 text-[14px] max-[359px]:pr-4 font-bold text-white no-underline ${active === "home" ? "hidden sm:inline-flex" : "inline-flex"}`}>
-          <span className="sm:hidden">Book</span><span className="max-sm:hidden">Book a doctor</span>
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-lime text-black max-[359px]:hidden"><ArrowUpRight size={14} /></span>
+        {/* On phones, Book is in the menu, and at the bottom of the screen on pages that sell something */}
+        <Link href="/booking?v=healthcare" className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-full bg-pine py-2 pl-4 pr-2 text-[14px] font-bold text-white no-underline max-sm:hidden">
+          Book a doctor
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-lime text-black"><ArrowUpRight size={14} /></span>
         </Link>
         <button type="button" onClick={() => menu.current?.showModal()} aria-haspopup="dialog" aria-label="Open menu" className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-pine text-white xl:hidden">
           <svg {...line}><path d="M4 8h16M4 16h16" /></svg>
